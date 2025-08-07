@@ -1,16 +1,55 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+<!-- <disCard></disCard>
+<disCard>Card Content</disCard>
+<disCard><h2>Card Content</h2></disCard>
+<disCard><img src="https://picsum.photos/200"/></disCard>
+
+<disCard>
+  <template v-slot:header>
+    <h3>Header</h3>
+  </template>
+  <template v-slot:default>
+    <img src="https://picsum.photos/200"/>
+  </template>
+    <template v-slot:footer>
+    <button>View Details</button>
+  </template>
+</disCard> -->
+<NameList>
+  <template v-slot:default="slotProps">
+    {{ slotProps.firstName }}  {{ slotProps.lastName }} 
+  </template>
+</NameList>
+
+<NameList>
+  <template v-slot:default="slotProps">
+    {{ slotProps.lastName }}  {{ slotProps.firstName }} 
+  </template>
+</NameList>
+
+<NameList>
+  <template v-slot:default="slotProps">
+    {{ slotProps.firstName }}
+  </template>
+</NameList>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+// import disCard from './components/Kard.vue'
+import NameList from './components/NameList.vue';
+
 
 export default {
   name: 'App',
   components: {
-    HelloWorld
-  }
+    // disCard,
+    NameList
+
+  },
+  data() {
+    return{}
+  },
+  methods: {},
 }
 </script>
 
